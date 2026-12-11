@@ -1,8 +1,8 @@
+import json
 import os
 import re
 import subprocess
 
-import orjson
 import structlog
 
 from .progress import FfmpegError, report_progress
@@ -101,7 +101,7 @@ def probe_json(input_file: str, *extra_args: str) -> dict:
     if result.returncode != 0:
         detail = result.stderr.strip() or f"exit code {result.returncode}"
         raise FfmpegError(f"ffprobe could not read '{input_file}': {detail}")
-    return orjson.loads(result.stdout)
+    return json.loads(result.stdout)
 
 
 def _parse_ffmpeg_time(time_str: str) -> float:

@@ -1,8 +1,7 @@
 import argparse
+import json
 import sys
 from pathlib import Path
-
-import orjson
 
 from . import audio_ops, image_ops, operations, ytdlp
 from .compress import DEFAULT_TARGET_SSIM, FIT_PROFILES, compress_image
@@ -214,11 +213,11 @@ def setup_argparse() -> argparse.ArgumentParser:
     )
     info.add_argument("input", type=lambda x: is_valid_file(info, x))
     def _info_video(args):
-        print(orjson.dumps(operations.get_video_info(args.input), option=orjson.OPT_INDENT_2).decode())
+        print(json.dumps(operations.get_video_info(args.input), indent=2, ensure_ascii=False))
     def _info_image(args):
-        print(orjson.dumps(image_ops.get_image_info(args.input), option=orjson.OPT_INDENT_2).decode())
+        print(json.dumps(image_ops.get_image_info(args.input), indent=2, ensure_ascii=False))
     def _info_audio(args):
-        print(orjson.dumps(audio_ops.get_audio_info(args.input), option=orjson.OPT_INDENT_2).decode())
+        print(json.dumps(audio_ops.get_audio_info(args.input), indent=2, ensure_ascii=False))
     info.set_defaults(func=_make_smart("info", video=_info_video, image=_info_image, audio=_info_audio))
 
     # ---------------------------------------------------------------- convert -

@@ -71,7 +71,7 @@ encoders and libass are affected.
 ## Conventions (READ FIRST)
 
 - **uv only**. Never `pip`/`python -m pip`/bare `python`. Run scripts with `uv run`, install with `uv add`, sync with `uv sync`.
-- **orjson everywhere**, never stdlib `json`. File I/O: `open(..., "rb")` / `open(..., "wb")` since orjson works with bytes.
+- **Stdlib `json`, no third-party JSON library.** The only JSON is ffprobe output and `info` printing; neither is hot enough to justify a compiled dependency. Print with `ensure_ascii=False` so non-ASCII tags (titles, artists) come out readable rather than `\u`-escaped.
 - **No `progress_callback` parameter on operations.** Use the thread-local sink: `from .progress import report_progress; report_progress(percent, msg)`. Callers install sinks via `progress_context(sink)`.
 - **No `exit(1)` in library code, and no raw subprocess exceptions.** Raise `FfmpegError` (from `vidtools.progress`) or `ValueError`; `main()` catches only those two, so anything else reaches the user as a traceback printing absolute paths.
 - **Probe with `utils.probe_json`**, never `subprocess.run(["ffprobe", ...], check=True)` — it translates a failed or missing ffprobe into `FfmpegError`.

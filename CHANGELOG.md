@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.1
+
+### Changed
+- **Dropped the `orjson` dependency.** JSON parsing (ffprobe) and `info` output use the standard library. `info` output is unchanged.
+
 ## 0.31.0
 
 ### Added
